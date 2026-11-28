@@ -180,6 +180,23 @@ locals {
       use_template = true
       dependabot   = false
     }
+    # Private: config of the OPNsense box that replaces the ASUS router as the home gateway
+    # (homelab-cluster #988). Firewall rules, NAT and internal addressing would map the home
+    # network's defences for anyone. The API key is a CI secret / local env file, not in git.
+    # No ruleset: the free plan doesn't enforce them on private repos, so PR-only is by
+    # convention, as for milanoid-tailscale-terraform. CI runs on homelab-runners (LAN).
+    "opnsense-config-terraform" = {
+      description  = "OpenTofu configuration for the homelab OPNsense firewall"
+      visibility   = "private"
+      has_issues   = true
+      has_projects = false
+      has_wiki     = false
+      topics       = ["tofu", "terraform", "opnsense"]
+      is_template  = false
+      auto_init    = false
+      use_template = true
+      dependabot   = false
+    }
     # Public: VM-based GitHub Actions runners for the homelab (KubeVirt + actions/scaleset):
     # the runner VM disk image (vm-image/) and the autoscaler. No secrets in the repo; CI
     # runs on homelab-runners, which reach Nexus (192.168.1.204:8081) to push the image.
