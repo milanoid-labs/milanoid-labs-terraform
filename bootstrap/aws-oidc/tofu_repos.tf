@@ -26,6 +26,9 @@ locals {
     "milanoid-hetzner-terraform" = {
       oidc_sub_prefix = "repo:milanoid-labs@272012797/milanoid-hetzner-terraform@1454103605"
     }
+    "opnsense-config-terraform" = {
+      oidc_sub_prefix = "repo:milanoid-labs@272012797/opnsense-config-terraform@1475922758"
+    }
   }
 }
 
