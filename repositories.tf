@@ -311,6 +311,7 @@ locals {
     "kubevirt-scaleset",
     "dependencytrack-config-terraform",
     "milanoid-hetzner-terraform",
+    "opnsense-config-terraform",
   ]
 }
 
