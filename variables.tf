@@ -28,6 +28,12 @@ variable "nexus_password" {
   sensitive   = true
 }
 
+variable "dependencytrack_api_key" {
+  description = "API key of the DependencyTrack Automation team (BOM upload), exposed to image-building workflows as the DEPENDENCYTRACK_API_KEY organization secret. Provide via the TF_VAR_dependencytrack_api_key environment variable; never commit a value."
+  type        = string
+  sensitive   = true
+}
+
 variable "sonar_token" {
   description = "SonarQube token (Execute Analysis permission only) exposed to Dependabot PR workflows as the SONAR_TOKEN Dependabot organization secret. Provide via the TF_VAR_sonar_token environment variable; never commit a value."
   type        = string

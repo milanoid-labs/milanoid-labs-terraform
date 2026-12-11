@@ -212,6 +212,21 @@ locals {
       use_template = true
       dependabot   = false
     }
+    # Public: shared composite GitHub Actions used by the org's workflows, e.g.
+    # dependencytrack-sbom (SBOM of an image, uploaded to DependencyTrack before the push).
+    # Public so any repo, public or private, can call them; they hold no secrets.
+    "actions" = {
+      description  = "Shared composite GitHub Actions for milanoid-labs workflows"
+      visibility   = "public"
+      has_issues   = true
+      has_projects = false
+      has_wiki     = false
+      topics       = ["github-actions", "homelab"]
+      is_template  = false
+      auto_init    = false
+      use_template = true
+      dependabot   = false
+    }
     "home-dashboard" = {
       description  = "Mobile-friendly dashboard for my Eaton xComfort smart home controller"
       visibility   = "public"
@@ -312,6 +327,7 @@ locals {
     "dependencytrack-config-terraform",
     "milanoid-hetzner-terraform",
     "opnsense-config-terraform",
+    "actions",
   ]
 }
 
