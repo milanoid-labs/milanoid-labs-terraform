@@ -85,6 +85,8 @@ bootstrap reasons as the AWS roles) and referenced by the workflows:
   [Secrets](#secrets)), supplied to CI the same way.
 - `TF_VAR_SONAR_TOKEN` — the SonarQube token behind the `SONAR_TOKEN`
   Dependabot organization secret (see [Secrets](#secrets)).
+- `TF_VAR_ACTIONS_RELEASE_PAT` — fine-grained PAT behind the actions repo's
+  `ACTIONS_RELEASE` secret (release-please).
 - `TF_VAR_DEPENDENCYTRACK_API_KEY` — the DependencyTrack Automation team key behind
   the `DEPENDENCYTRACK_API_KEY` organization secret.
 - `NEXUS_USERNAME` / `NEXUS_PASSWORD` — already existing organization secrets
@@ -180,7 +182,7 @@ cp secrets.auto.tfvars.example secrets.auto.tfvars
 tofu plan
 ```
 
-(`TF_VAR_devops_study_app_pat`, `TF_VAR_nexus_username`, `TF_VAR_nexus_password`, `TF_VAR_sonar_token`, `TF_VAR_dependencytrack_api_key` still
+(`TF_VAR_devops_study_app_pat`, `TF_VAR_actions_release_pat`, `TF_VAR_nexus_username`, `TF_VAR_nexus_password`, `TF_VAR_sonar_token`, `TF_VAR_dependencytrack_api_key` still
 work as env vars if you prefer not to keep a values file on disk.)
 
 For the PAT specifically: create a classic PAT (Settings → Developer settings →
