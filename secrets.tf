@@ -34,6 +34,22 @@ resource "github_actions_organization_secret" "nexus_password" {
   plaintext_value         = var.nexus_password
 }
 
+# Repos whose CI builds container images: each uploads the image's SBOM to DependencyTrack
+# (milanoid-labs/actions dependencytrack-sbom) before pushing it. The key belongs to DT's
+# Automation team (BOM upload, project auto-create, deactivate old versions), managed in
+# milanoid-labs/dependencytrack-config-terraform; the key itself is made by hand in DT.
+resource "github_actions_organization_secret" "dependencytrack_api_key" {
+  secret_name     = "DEPENDENCYTRACK_API_KEY"
+  visibility      = "selected"
+  plaintext_value = var.dependencytrack_api_key
+  selected_repository_ids = [
+    github_repository.this["homelab-cluster"].repo_id,
+    github_repository.this["devops-study-app"].repo_id,
+    github_repository.this["home-dashboard"].repo_id,
+    github_repository.this["kubevirt-scaleset"].repo_id,
+  ]
+}
+
 # Dependabot-triggered workflow runs only receive Dependabot secrets, never
 # Actions secrets, so the Sonar scan on Dependabot PRs needs its own copy of
 # SONAR_TOKEN. Same repository scope as the (manually managed) SONAR_TOKEN
