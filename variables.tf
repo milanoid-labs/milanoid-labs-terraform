@@ -16,6 +16,12 @@ variable "home_dashboard_pat" {
   sensitive   = true
 }
 
+variable "actions_release_pat" {
+  description = "PAT used by release-please in the actions repository (fine-grained: contents + pull requests write on milanoid-labs/actions). Provide via the TF_VAR_actions_release_pat environment variable; never commit a value."
+  type        = string
+  sensitive   = true
+}
+
 variable "nexus_username" {
   description = "Nexus username used by devops-study-app to publish artifacts. Provide via the TF_VAR_nexus_username environment variable; never commit a value."
   type        = string

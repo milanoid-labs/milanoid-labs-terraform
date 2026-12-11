@@ -11,6 +11,12 @@ resource "github_actions_secret" "home_dashboard_pat" {
   plaintext_value = var.home_dashboard_pat
 }
 
+resource "github_actions_secret" "actions_release_pat" {
+  repository      = github_repository.this["actions"].name
+  secret_name     = "ACTIONS_RELEASE"
+  plaintext_value = var.actions_release_pat
+}
+
 locals {
   nexus_secret_repository_ids = [
     github_repository.this["devops-study-app"].repo_id,
