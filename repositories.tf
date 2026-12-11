@@ -239,6 +239,21 @@ locals {
       use_template = true
       dependabot   = false
     }
+    # Private: course files for Homelab OS part 2 (Proxmox on Hetzner, Rancher, RKE2 built
+    # by Terraform), kept private like the course itself. Tokens live in the git-ignored .env and
+    # terraform.tfvars. No ruleset: the free plan doesn't enforce them on private repos.
+    "homelab-os-2" = {
+      description  = "Homelab OS part 2: Proxmox on Hetzner, Rancher and an RKE2 cluster built with Terraform"
+      visibility   = "private"
+      has_issues   = true
+      has_projects = false
+      has_wiki     = false
+      topics       = ["terraform", "proxmox", "rancher", "rke2", "homelab"]
+      is_template  = false
+      auto_init    = false
+      use_template = true
+      dependabot   = false
+    }
     "template-repo" = {
       description  = "Template used to scaffold new milanoid-labs repositories"
       visibility   = "public"
