@@ -56,15 +56,22 @@ resource "github_actions_organization_secret" "dependencytrack_api_key" {
   ]
 }
 
-# Dependabot-triggered workflow runs only receive Dependabot secrets, never
-# Actions secrets, so the Sonar scan on Dependabot PRs needs its own copy of
-# SONAR_TOKEN. Same repository scope as the (manually managed) SONAR_TOKEN
-# Actions organization secret. The token must only have the Execute Analysis
-# permission, since Dependabot PRs run unreviewed upstream code.
+# SONAR_TOKEN: one SonarQube Global Analysis Token for every repo's Sonar scan
+# (SonarSource/sonarqube-scan-action) and quality gate. It is published twice
+# from the same variable, because workflow runs triggered by Dependabot only
+# receive Dependabot secrets, never Actions secrets. A global analysis token can
+# only submit analyses, which limits the harm if unreviewed upstream code in a
+# Dependabot PR reads it.
+# https://registry.terraform.io/providers/integrations/github/latest/docs/resources/actions_organization_secret
+resource "github_actions_organization_secret" "sonar_token" {
+  secret_name     = "SONAR_TOKEN"
+  visibility      = "all"
+  plaintext_value = var.sonar_token
+}
+
 # https://registry.terraform.io/providers/integrations/github/latest/docs/resources/dependabot_organization_secret
 resource "github_dependabot_organization_secret" "sonar_token" {
-  secret_name             = "SONAR_TOKEN"
-  visibility              = "selected"
-  selected_repository_ids = [github_repository.this["fizz-buzz"].repo_id]
-  plaintext_value         = var.sonar_token
+  secret_name     = "SONAR_TOKEN"
+  visibility      = "all"
+  plaintext_value = var.sonar_token
 }
