@@ -84,7 +84,7 @@ bootstrap reasons as the AWS roles) and referenced by the workflows:
 - `TF_VAR_devops_study_app_pat` — the same value used locally (see
   [Secrets](#secrets)), supplied to CI the same way.
 - `TF_VAR_SONAR_TOKEN` — the SonarQube token behind the `SONAR_TOKEN`
-  Dependabot organization secret (see [Secrets](#secrets)).
+  Actions and Dependabot organization secrets (see [Secrets](#secrets)).
 - `TF_VAR_ACTIONS_RELEASE_PAT` — fine-grained PAT behind the actions repo's
   `ACTIONS_RELEASE` secret (release-please).
 - `TF_VAR_DEPENDENCYTRACK_API_KEY` — the DependencyTrack Automation team key behind
@@ -163,7 +163,8 @@ the PAT release-please uses in `devops-study-app` to create release PRs that can
 trigger other workflows) and two organization-level secrets, `NEXUS_USERNAME` and
 `NEXUS_PASSWORD` (used by devops-study-app to publish artifacts to Nexus, scoped to
 that repository only via `selected_repository_ids`). It also declares the
-`SONAR_TOKEN` Dependabot organization secret: workflow runs triggered by
+`SONAR_TOKEN` Actions organization secret (for the repos that run the Sonar scan)
+and its Dependabot copy: workflow runs triggered by
 Dependabot PRs get only Dependabot secrets, never Actions secrets, so without it
 the Sonar scan on Dependabot PRs fails with HTTP 401. Because those runs execute
 unreviewed upstream code, the token must only have the Execute Analysis

@@ -56,11 +56,24 @@ resource "github_actions_organization_secret" "dependencytrack_api_key" {
   ]
 }
 
+# Repos whose CI runs the SonarQube scan (SonarSource/sonarqube-scan-action) and
+# quality gate. Was created by hand; adopted by the import block in import.tf.
+# https://registry.terraform.io/providers/integrations/github/latest/docs/resources/actions_organization_secret
+resource "github_actions_organization_secret" "sonar_token" {
+  secret_name     = "SONAR_TOKEN"
+  visibility      = "selected"
+  plaintext_value = var.sonar_token
+  selected_repository_ids = [
+    github_repository.this["fizz-buzz"].repo_id,
+    github_repository.this["kubevirt-scaleset"].repo_id,
+  ]
+}
+
 # Dependabot-triggered workflow runs only receive Dependabot secrets, never
 # Actions secrets, so the Sonar scan on Dependabot PRs needs its own copy of
-# SONAR_TOKEN. Same repository scope as the (manually managed) SONAR_TOKEN
-# Actions organization secret. The token must only have the Execute Analysis
-# permission, since Dependabot PRs run unreviewed upstream code.
+# SONAR_TOKEN. Only repos updated by Dependabot need it (kubevirt-scaleset uses
+# Renovate, whose PRs get the Actions secret). The token must only have the
+# Execute Analysis permission, since Dependabot PRs run unreviewed upstream code.
 # https://registry.terraform.io/providers/integrations/github/latest/docs/resources/dependabot_organization_secret
 resource "github_dependabot_organization_secret" "sonar_token" {
   secret_name             = "SONAR_TOKEN"
