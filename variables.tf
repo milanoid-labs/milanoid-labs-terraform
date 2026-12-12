@@ -41,9 +41,16 @@ variable "dependencytrack_api_key" {
 }
 
 variable "sonar_token" {
-  description = "SonarQube token (Execute Analysis permission only) exposed to Dependabot PR workflows as the SONAR_TOKEN Dependabot organization secret. Provide via the TF_VAR_sonar_token environment variable; never commit a value."
+  description = "SonarQube Global Analysis Token, exposed to all repositories as the SONAR_TOKEN Actions and Dependabot organization secrets. Provide via the TF_VAR_sonar_token environment variable; never commit a value."
   type        = string
   sensitive   = true
+
+  # CI sets TF_VAR_sonar_token from a repo secret; if that secret is missing the
+  # value is an empty string, which would otherwise be published as the token.
+  validation {
+    condition     = length(var.sonar_token) > 0
+    error_message = "sonar_token must not be empty."
+  }
 }
 
 variable "sonar_host_url" {
