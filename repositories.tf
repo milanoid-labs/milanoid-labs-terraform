@@ -254,6 +254,20 @@ locals {
       use_template = true
       dependabot   = false
     }
+    # Public: examples from the O'Reilly book "Generative AI on Kubernetes" (uv, transformers,
+    # FastAPI). No secrets in the repo: the Hugging Face token stays in ~/.cache/huggingface.
+    "gen-ai-kubernetes" = {
+      description  = "Examples from the O'Reilly book Generative AI on Kubernetes"
+      visibility   = "public"
+      has_issues   = true
+      has_projects = false
+      has_wiki     = false
+      topics       = ["python", "uv", "kubernetes", "llm"]
+      is_template  = false
+      auto_init    = false
+      use_template = true
+      dependabot   = false
+    }
     "template-repo" = {
       description  = "Template used to scaffold new milanoid-labs repositories"
       visibility   = "public"
